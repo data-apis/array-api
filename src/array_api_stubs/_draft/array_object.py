@@ -501,7 +501,7 @@ class _array:
         Returns
         -------
         device: Tuple[int, int]
-            a tuple ``(device_type, device_id)`` in DLPack format. Valid device type enum members are:
+            a tuple ``(device_type, device_id)`` in DLPack format. Valid device type values are:
 
             ::
 
