@@ -11,7 +11,6 @@ from ._types import (
     Union,
     Any,
     PyCapsule,
-    Enum,
     ellipsis,
 )
 
@@ -320,7 +319,7 @@ class _array:
         *,
         stream: Optional[Union[int, Any]] = None,
         max_version: Optional[tuple[int, int]] = None,
-        dl_device: Optional[tuple[Enum, int]] = None,
+        dl_device: Optional[tuple[int, int]] = None,
         copy: Optional[bool] = None,
     ) -> PyCapsule:
         """
@@ -374,7 +373,7 @@ class _array:
             if it does support that), or of a different version.
             This means the consumer must verify the version even when
             `max_version` is passed.
-        dl_device: Optional[tuple[enum.Enum, int]]
+        dl_device: Optional[tuple[int, int]]
             the DLPack device type. Default is ``None``, meaning the exported capsule
             should be on the same device as ``self`` is. When specified, the format
             must be a 2-tuple, following that of the return value of :meth:`array.__dlpack_device__`.
@@ -490,7 +489,7 @@ class _array:
            Resolved conflicting exception guidance.
         """
 
-    def __dlpack_device__(self: array, /) -> Tuple[Enum, int]:
+    def __dlpack_device__(self: array, /) -> Tuple[int, int]:
         """
         Returns device type and device ID in DLPack format. Meant for use within :func:`~array_api.from_dlpack`.
 
@@ -501,7 +500,7 @@ class _array:
 
         Returns
         -------
-        device: Tuple[Enum, int]
+        device: Tuple[int, int]
             a tuple ``(device_type, device_id)`` in DLPack format. Valid device type enum members are:
 
             ::

@@ -24,7 +24,6 @@ __all__ = [
     "ellipsis",
     "finfo_object",
     "iinfo_object",
-    "Enum",
     "DefaultDataTypes",
     "DataTypes",
     "Capabilities",
@@ -44,7 +43,6 @@ from typing import (
     Union,
     Protocol,
 )
-from enum import Enum
 
 array = TypeVar("array")
 device = TypeVar("device")
